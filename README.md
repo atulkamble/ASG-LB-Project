@@ -1,5 +1,49 @@
 # AWS Load Balancer & Auto Scaling Group — Hands-On Project
 ```
+01-12-2026
+
+// Launch Template 
+
+1. EC2 >> Launch Template 
+2. Create Template
+3. AMI >> Amazon Linux | t3.micro | webserver.pem | SG - WebserverSG - http, https, ssh
+4. Advanced Data 
+
+#!/bin/bash
+dnf update -y
+dnf install -y httpd
+systemctl enable --now httpd
+echo "<h1>Webserver: $(hostname)</h1>" > /var/www/html/index.html
+
+5. Create Template 
+6. Maintain SG - Rules
+
+// Create ASG + LB 
+
+1. Create ASG - myASG
+2. Mapping and AZ - Select All 
+3. Select Template - Webserver 
+4. Create New LoadBalancer - Internet facing - myLB 
+5. Create Target Group - myTG 
+6. 
+desired - 3
+max - 5 
+min - 2
+7. Create ASG 
+8. Change health check path - Target Group - \index.html
+
+http://mylb-576964642.us-east-1.elb.amazonaws.com/
+
+// deletion 
+
+unregister targets from target group 
+delete load balancer 
+delete target group 
+delete ASG 
+delete template
+
+// OLD
+
 AWS ELB-ASG Project
 
 1. default -  vpc - network // check
